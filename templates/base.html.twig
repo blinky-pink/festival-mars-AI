@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+
+    <title>
+        {% block title %}Festival Mars A.I. 2026{% endblock %}
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {# === CSS GLOBAL === #}
+
+    {% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {% endblock %}
+</head>
+
+<body>
+
+    {# ===================== #}
+    {# === HEADER / NAV ==== #}
+    {# ===================== #}
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <div class="site-logo">
+                <a href="{{ path('app_home') }}">
+                    Festival Mars A.I. 2026
+                </a>
+            </div>
+
+            <nav class="site-nav">
+                <ul>
+                    <li>
+                        <a href="{{ path('app_home') }}">Accueil</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ path('app_video_index') }}">Vidéos</a>
+                    </li>
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li>
+                            <a href="{{ path('app_admin') }}">Admin</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+
+            <div class="user-actions">
+                {% if app.user %}
+                    <span class="user-email">
+                        {{ app.user.email }}
+                    </span>
+
+                    <a href="{{ path('app_logout') }}" class="btn-secondary">
+                        Déconnexion
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn-secondary">
+                        Connexion
+                    </a>
+
+                    <a href="{{ path('app_register') }}" class="btn-primary">
+                        Inscription
+                    </a>
+                {% endif %}
+            </div>
+
+        </div>
+    </header>
+
+    {# ===================== #}
+    {# === FLASH MESSAGES == #}
+    {# ===================== #}
+
+    <section class="flash-messages container">
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="flash flash-{{ label }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </section>
+
+    {# ===================== #}
+    {# === CONTENU PAGE ==== #}
+    {# ===================== #}
+
+    <main class="site-content">
+        {% block body %}{% endblock %}
+    </main>
+
+    {# ===================== #}
+    {# === FOOTER ========== #}
+    {# ===================== #}
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                © {{ "now"|date("Y") }} Festival Mars A.I.2026 — Projet pédagogique Symfony
+            </p>
+        </div>
+    </footer>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

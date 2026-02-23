@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Video index{% endblock %}
+
+{% block body %}
+<h1>Video index</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>VideoPath</th>
+            <th>IllustrationPath</th>
+            <th>Adult</th>
+            <th>CreatedAt</th>
+            <th>UpdatedAt</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for video in videos %}
+        <tr>
+            <td>{{ video.id }}</td>
+            <td>{{ video.title }}</td>
+            <td>{{ video.description }}</td>
+            <td>{{ video.videoPath }}</td>
+            <td>{{ video.illustrationPath }}</td>
+            <td>{{ video.adult ? 'Yes' : 'No' }}</td>
+            <td>{{ video.createdAt ? video.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+            <td>{{ video.updatedAt ? video.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+
+            <td>
+                {# Visible par tout le monde #}
+                <a href="{{ path('app_video_show', {'id': video.id}) }}">show</a>
+
+                {# EDIT : ADMIN propriétaire OU SUPER_ADMIN #}
+                {% if is_granted('ROLE_SUPER_ADMIN')
+                    or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
+                    | <a href="{{ path('app_video_edit', {'id': video.id}) }}">edit</a>
+                {% endif %}
+
+                {# DELETE : ADMIN propriétaire OU SUPER_ADMIN #}
+                {% if is_granted('ROLE_SUPER_ADMIN')
+                    or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
+                    | <form method="post"
+                            action="{{ path('app_video_delete', {'id': video.id}) }}"
+                            style="display:inline"
+                            onsubmit="return confirm('Supprimer cette vidéo ?');">
+                        <input type="hidden" name="_token"
+                                value="{{ csrf_token('delete' ~ video.id) }}">
+                        <button type="submit">delete</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="9">no records found</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+{# Bouton création réservé aux ADMIN et + #}
+{% if is_granted('ROLE_ADMIN') %}
+    <a href="{{ path('app_video_new') }}">Create new</a>
+{% endif %}
+
+{% endblock %}

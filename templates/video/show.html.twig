@@ -1,0 +1,154 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    {{ video.title }} – Festival Mars A.I. 2026
+{% endblock %}
+
+{% block body %}
+
+<div class="container">
+
+    {# ========================= #}
+    {# === INFOS VIDÉO ========= #}
+    {# ========================= #}
+
+    <section>
+        <h1>{{ video.title }}</h1>
+
+        <p>
+            Publiée par <strong>{{ video.user.email }}</strong>
+            le {{ video.createdAt|date('d/m/Y') }}
+        </p>
+
+        <p>
+            {{ video.description }}
+        </p>
+    </section>
+
+    <hr>
+
+{# ========================= #}
+{# === ACTIONS VIDÉO ======= #}
+{# ========================= #}
+
+{% if app.user and (
+    is_granted('ROLE_SUPER_ADMIN')
+    or (is_granted('ROLE_ADMIN') and app.user == video.user)
+) %}
+    <section>
+        <a href="{{ path('app_video_edit', { id: video.id }) }}">
+            Modifier la vidéo
+        </a>
+
+        {{ include('video/_delete_form.html.twig') }}
+    </section>
+
+    <hr>
+{% endif %}
+
+    {# ========================= #}
+    {# === CONTENU VIDÉO ======= #}
+    {# ========================= #}
+
+    <section>
+        <div class="hero-visual">
+            Aperçu vidéo / lecteur à venir
+        </div>
+    </section>
+
+    <hr>
+
+    {# ========================= #}
+    {# === VOTES =============== #}
+    {# ========================= #}
+
+    <section>
+        <h2>Votes</h2>
+
+        {% if app.user %}
+
+            <div class="vote-actions">
+
+                <form method="post"
+                      action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}">
+                    <button type="submit">
+                        👍 Like ({{ video.videoVotes|filter(v => v.value == 1)|length }})
+                    </button>
+                </form>
+
+                <form method="post"
+                      action="{{ path('app_video_vote', { id: video.id, value: -1 }) }}">
+                    <button type="submit">
+                        👎 Dislike ({{ video.videoVotes|filter(v => v.value == -1)|length }})
+                    </button>
+                </form>
+
+            </div>
+
+        {% else %}
+            <p><em>Connectez-vous pour voter.</em></p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    {# ========================= #}
+    {# === COMMENTAIRES ======== #}
+    {# ========================= #}
+
+    <section>
+        <h2>Commentaires</h2>
+
+        {% if video.comments is empty %}
+            <p>Aucun commentaire pour le moment.</p>
+        {% else %}
+            <ul>
+                {% for comment in video.comments %}
+                    <li>
+                        <strong>{{ comment.user.email }}</strong>
+                        <small>
+                            ({{ comment.createdAt|date('d/m/Y H:i') }})
+                        </small>
+                        <p>{{ comment.content }}</p>
+
+                        {% if app.user and (
+                            is_granted('ROLE_SUPER_ADMIN')
+                            or app.user == comment.user
+                        ) %}
+                            <form method="post"
+                                  action="{{ path('app_comment_delete', { id: comment.id }) }}"
+                                  onsubmit="return confirm('Supprimer ce commentaire ?');">
+                                <input type="hidden"
+                                       name="_token"
+                                       value="{{ csrf_token('delete' ~ comment.id) }}">
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    {# ========================= #}
+    {# === ACTIONS VIDÉO ======= #}
+    {# ========================= #}
+
+    {% if is_granted('ROLE_SUPER_ADMIN')
+        or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
+
+        <section>
+            <a href="{{ path('app_video_edit', { id: video.id }) }}">
+                Modifier la vidéo
+            </a>
+
+            {{ include('video/_delete_form.html.twig') }}
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

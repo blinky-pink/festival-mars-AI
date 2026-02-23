@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil – Festival Marsai 2026{% endblock %}
+
+{% block body %}
+
+{# ============================ #}
+{# === HERO / PRÉSENTATION ==== #}
+{# ============================ #}
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Festival Marsai 2026</h1>
+
+        <p>
+            Plateforme officielle de partage, de vote et d’échange
+            autour des vidéos du Festival Marsai 2026.
+        </p>
+
+        {% if not app.user %}
+            <a href="{{ path('app_register') }}" class="btn-primary">
+                Rejoindre la communauté
+            </a>
+        {% else %}
+            <a href="#videos" class="btn-secondary">
+                Découvrir les vidéos
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="hero-visual">
+        Aperçu du festival / vidéo
+    </div>
+</section>
+
+{# ======================= #}
+{# === LISTE DES VIDÉOS === #}
+{# ======================= #}
+
+<section id="videos" class="container">
+
+    <h2>Dernières vidéos</h2>
+
+    {% if videos is empty %}
+        <p>Aucune vidéo n’a encore été publiée.</p>
+    {% else %}
+        <ul class="video-list">
+
+            {% for video in videos %}
+                <li class="video-card">
+
+                    <h3>{{ video.title }}</h3>
+
+                    <p>
+                        {{ video.description|slice(0, 120) }}{% if video.description|length > 120 %}…{% endif %}
+                    </p>
+
+                    <div class="video-votes">
+                        👍 {{ video.videoVotes|filter(v => v.value == 1)|length }}
+                        |
+                        👎 {{ video.videoVotes|filter(v => v.value == -1)|length }}
+                    </div>
+
+                    {% if app.user %}
+                        <div class="vote-actions">
+                            <form method="post"
+                                  action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}">
+                                <button type="submit">Like</button>
+                            </form>
+
+                            <form method="post"
+                                  action="{{ path('app_video_vote', { id: video.id, value: -1 }) }}">
+                                <button type="submit">Dislike</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <p><em>Connectez-vous pour voter.</em></p>
+                    {% endif %}
+
+                    <p>
+                        <a href="{{ path('app_video_show', { id: video.id }) }}">
+                            Voir la vidéo
+                        </a>
+                    </p>
+
+                </li>
+            {% endfor %}
+
+        </ul>
+    {% endif %}
+
+</section>
+
+{# ============================ #}
+{# === BLOCS PAR RÔLE ========= #}
+{# ============================ #}
+
+{% if is_granted('ROLE_USER') %}
+<section class="role-section">
+    <h2>Votre espace</h2>
+    <p>
+        Vous pouvez liker, disliker et commenter les vidéos.
+    </p>
+</section>
+{% endif %}
+
+{% if is_granted('ROLE_ADMIN') %}
+<section class="role-section">
+    <h2>Espace participant</h2>
+    <a href="{{ path('app_video_new') }}" class="btn-primary">
+        Ajouter une vidéo
+    </a>
+</section>
+{% endif %}
+
+{% if is_granted('ROLE_SUPER_ADMIN') %}
+<section class="role-section">
+    <h2>Administration globale</h2>
+    <a href="{{ path('app_admin') }}" class="btn-secondary">
+        Accéder au tableau de bord
+    </a>
+</section>
+{% endif %}
+
+{% endblock %}
