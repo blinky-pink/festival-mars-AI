@@ -9,10 +9,8 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {# === CSS GLOBAL === #}
-
     {% block stylesheets %}
-    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {# Le CSS est chargé via importmap('app') depuis assets/app.js #}
     {% endblock %}
 </head>
 
@@ -106,6 +104,8 @@
         </div>
     </footer>
 
-    {% block javascripts %}{% endblock %}
+    {% block javascripts %}
+        {% block importmap %}{{ importmap('app') }}{% endblock %}
+    {% endblock %}
 </body>
 </html>
