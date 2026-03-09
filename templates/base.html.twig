@@ -9,16 +9,20 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    {% block stylesheets %}
-    {# Le CSS est chargé via importmap('app') depuis assets/app.js #}
-    {% endblock %}
+    
+    {#==== CSS GLOBAL ==#}
+
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+
+    {% block stylesheets %}{% endblock %}
+
 </head>
 
 <body>
 
-    {# ===================== #}
+    
     {# === HEADER / NAV ==== #}
-    {# ===================== #}
+   
 
     <header class="site-header">
         <div class="container header-inner">
@@ -70,10 +74,10 @@
         </div>
     </header>
 
-    {# ===================== #}
+    
     {# === FLASH MESSAGES == #}
-    {# ===================== #}
-
+    
+    {% if app.flashes|length > 0 %}
     <section class="flash-messages container">
         {% for label, messages in app.flashes %}
             {% for message in messages %}
@@ -83,18 +87,18 @@
             {% endfor %}
         {% endfor %}
     </section>
-
-    {# ===================== #}
+    {% endif %}
+   
     {# === CONTENU PAGE ==== #}
-    {# ===================== #}
+   
 
     <main class="site-content">
         {% block body %}{% endblock %}
     </main>
 
-    {# ===================== #}
+    
     {# === FOOTER ========== #}
-    {# ===================== #}
+    
 
     <footer class="site-footer">
         <div class="container">
@@ -103,9 +107,11 @@
             </p>
         </div>
     </footer>
-
+    {#
     {% block javascripts %}
         {% block importmap %}{{ importmap('app') }}{% endblock %}
     {% endblock %}
+    #}
+    {% block javascripts %}{% endblock %}
 </body>
 </html>

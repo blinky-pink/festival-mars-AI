@@ -1,20 +1,34 @@
+################################
+# Symfony / Framework
+################################
 
-###> symfony/framework-bundle ###
-/.env.local
-/.env.local.php
-/.env.*.local
-/config/secrets/prod/prod.decrypt.private.php
-/public/bundles/
+.env.local
+.env.local.php
+.env.*.local
+
 /var/
 /vendor/
-###< symfony/framework-bundle ###
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
 
-###> phpunit/phpunit ###
+################################
+# PHPUnit
+################################
+
 /phpunit.xml
 /.phpunit.cache/
-###< phpunit/phpunit ###
 
-###> symfony/asset-mapper ###
+################################
+# AssetMapper / Front
+################################
+
 /public/assets/
 /assets/vendor/
-###< symfony/asset-mapper ###
+
+################################
+# Node / JS (si utilisé plus tard)
+################################
+
+/node_modules/
+/npm-debug.log*
+/yarn-error.log*

@@ -4,39 +4,26 @@
 
 {% block body %}
 
-{# ============================ #}
+
 {# === HERO / PRÉSENTATION ==== #}
-{# ============================ #}
 
 <section class="hero">
-    <div class="hero-text">
-    toto a la plage
-        <h1>Festival Marsai 2026</h1>
 
-        <p>
-            Plateforme officielle de partage, de vote et d’échange
-            autour des vidéos du Festival Marsai 2026.
-        </p>
+    <h1 class="hero-title">
+        Festival Mars <span class="ai">A.I.</span> 2026
+    </h1>
+    
+    <p class="subtitle">
+        Une plateforme immersive dédiée au partage,
+        au vote et à la célébration du cinéma 100% intelligence artificielle.
+    </p>
 
-        {% if not app.user %}
-            <a href="{{ path('app_register') }}" class="btn-primary">
-                Rejoindre la communauté
-            </a>
-        {% else %}
-            <a href="#videos" class="btn-secondary">
-                Découvrir les vidéos
-            </a>
-        {% endif %}
-    </div>
-
-    <div class="hero-visual">
-        Aperçu du festival / vidéo
-    </div>
+    <a href="#" class="btn-primary">Rejoindre la communauté</a>
 </section>
 
-{# ======================= #}
+
 {# === LISTE DES VIDÉOS === #}
-{# ======================= #}
+
 
 <section id="videos" class="container">
 
@@ -92,9 +79,9 @@
 
 </section>
 
-{# ============================ #}
+
 {# === BLOCS PAR RÔLE ========= #}
-{# ============================ #}
+
 
 {% if is_granted('ROLE_USER') %}
 <section class="role-section">

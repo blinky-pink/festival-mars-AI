@@ -1,11 +1,14 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Empêche l'accès aux fichiers sensibles
-    RewriteRule ^(\.|composer\.json|composer\.lock|symfony\.lock) - [F]
+    # 1️⃣ Si le fichier existe → on le sert directement
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
 
-    # Redirige tout vers index.php
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ index.php [L]
+    # 2️⃣ Si le dossier existe → on le sert directement
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # 3️⃣ Sinon → Symfony
+    RewriteRule ^ index.php [QSA,L]
 </IfModule>

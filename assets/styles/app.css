@@ -1,3 +1,300 @@
-* {
-    color: red;
+/* === LAYOUT GLOBAL === */
+
+html, body{
+    height:100%;
+}
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(180deg,#0d0d0d,#1a1a1a);
+    color:#eee;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow-x:hidden;
+    overflow-y:hidden;
+}
+
+/* === BASE === */
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+a:hover{
+    text-decoration:underline;
+}
+
+
+/* === CONTAINER === */
+
+.container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px;
+}
+
+
+/* === HEADER === */
+
+.site-header{
+    background:#000;
+    border-bottom:1px solid #222;
+}
+
+.header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:64px;
+}
+
+.site-logo a{
+    font-size:20px;
+    font-weight:bold;
+    color:#fff;
+}
+
+.site-nav ul{
+    list-style:none;
+    display:flex;
+    gap:24px;
+    margin:0;
+    padding:0;
+}
+
+.site-nav a{
+    color:#ccc;
+}
+
+.site-nav a:hover{
+    color:#fff;
+}
+
+.user-actions{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.user-email{
+    color:#ccc;
+    font-size:14px;
+}
+
+
+/* === BOUTONS === */
+
+.btn-primary{
+    display:inline-block;
+    padding:12px 26px;
+    background:linear-gradient(90deg,#530af1,#c77dff);
+    color:white;
+    font-weight:600;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-primary:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 30px rgba(83,10,241,.5);
+}
+
+.btn-secondary{
+    padding:8px 16px;
+    border:1px solid #444;
+    border-radius:6px;
+    color:#ccc;
+}
+
+.btn-secondary:hover{
+    border-color:#fff;
+    color:#fff;
+}
+
+
+/* === HERO HOME === */
+
+.hero{
+    padding:60px 0 120px;
+    text-align:center;
+}
+
+.hero-title{
+    font-size:78px;
+    font-weight:900;
+    margin-bottom:30px;
+}
+
+.hero-title .ai{
+    background:linear-gradient(90deg,#530af1,#c77dff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    margin:0 auto 40px;
+    font-size:20px;
+    line-height:1.6;
+    color:#ccc;
+}
+
+.landing-subtitle{
+    font-size:18px;
+    color:#ccc;
+    margin-bottom:40px;
+}
+
+.enter-festival{
+    display:inline-block;
+    font-size:18px;
+    padding:14px 32px;
+    border-radius:30px;
+    background:#e50914;
+    color:#fff;
+}
+
+.enter-festival:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+
+/* === VIDEOS === */
+
+.video-card{
+    background:#1f1f1f;
+    border-radius:16px;
+    padding:18px 24px;
+    margin-top:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+
+/* === FOOTER === */
+
+.site-footer{
+    background:#000;
+    border-top:1px solid #222;
+    padding:24px;
+    text-align:center;
+    color:#777;
+}
+
+
+/* === FLASH MESSAGES === */
+
+.flash-messages{
+    margin:0;
+    padding:0;
+}
+
+
+/* ===== REGISTER PAGE ===== */
+
+.site-content{
+    flex:1;
+     width:100%;
+}
+
+.register-page{
+    height:calc(100vh - 64px - 80px);
+    width: 100%;
+    
+    background-image: url('/images/register-bg.jpg');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-wrapper{
+    display:flex;
+    width:100%;
+    max-width:1200px;
+    align-items:center;
+    justify-content:center;
+}
+
+.register-left,
+.register-right{
+    flex:1;
+}
+
+/* === TITRE === */
+.register-title{
+    position:absolute;
+    top:90px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:64px;
+    color:white;
+    white-space:nowrap;
+}
+
+/* === EMAIL === */
+.field-email{
+    position:absolute;
+    top:65%;
+    left:10%;
+    width:260px;
+}
+
+/* === PASSWORD === */
+.field-password{
+    position:absolute;
+    top: 65%;
+    right:10%;
+    width:260px;
+}
+
+/* === SUBMIT === */
+.field-submit{
+    position:absolute;
+    bottom: 120px;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+}
+
+/* === INPUT STYLE === */
+.field-email input,
+.field-password input{
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #444;
+    background:rgba(0,0,0,.6);
+    color:white;
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width:768px){
+
+.hero-title{
+    font-size:40px;
+}
+
+.register-title{
+    font-size:40px;
+    left:10%;
+}
+
+.field-email,
+.field-password{
+    width:200px;
+}
+
 }
