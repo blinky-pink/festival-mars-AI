@@ -11,13 +11,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// --- Sécurité métier ---
-
-#('ROLE_USER')]
+#[IsGranted('ROLE_USER')]
 final class VideoVoteController extends AbstractController
-
-// --- $value est validé par le routing (requirements: 1/-1) ---
-// --- <<sécurité du Vote (serveur). ---
 {
     #[Route(
         '/video/{id}/vote/{value}', 
@@ -31,22 +26,31 @@ final class VideoVoteController extends AbstractController
         VideoVoteRepository $videoVoteRepository,
         EntityManagerInterface $entityManager
     ): Response {
+
         $user = $this->getUser();
-// --- Sécurité métier (anti-triche) ---
+
+        // --- Vérifie si l'utilisateur a déjà voté ---
         $existingVote = $videoVoteRepository->findOneByUserAndVideo($user, $video);
 
         if ($existingVote) {
-            //--- Même vote → on supprime (toggle)---
+
+            // même vote → suppression (toggle)
             if ($existingVote->getValue() === $value) {
+
                 $entityManager->remove($existingVote);
                 $this->addFlash('info', 'Vote retiré.');
+
             } else {
-                //--- Vote différent → mise à jour---
+
+                // vote différent → mise à jour
                 $existingVote->setValue($value);
                 $this->addFlash('success', 'Vote mis à jour.');
+
             }
+
         } else {
-            //--- Nouveau vote ---
+
+            // nouveau vote
             $vote = new VideoVote();
             $vote->setUser($user);
             $vote->setVideo($video);

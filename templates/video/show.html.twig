@@ -8,14 +8,13 @@
 
 <div class="container">
 
-    {# ========================= #}
-    {# === INFOS VIDÉO ========= #}
-    {# ========================= #}
+    {# === INFOS VIDÉO === #}
+  
 
     <section>
         <h1>{{ video.title }}</h1>
 
-        <p>
+        <p class="video-meta">
             Publiée par <strong>{{ video.user.email }}</strong>
             le {{ video.createdAt|date('d/m/Y') }}
         </p>
@@ -27,9 +26,8 @@
 
     <hr>
 
-{# ========================= #}
-{# === ACTIONS VIDÉO ======= #}
-{# ========================= #}
+{# === ACTIONS VIDÉO === #}
+
 
 {% if app.user and (
     is_granted('ROLE_SUPER_ADMIN')
@@ -46,9 +44,8 @@
     <hr>
 {% endif %}
 
-    {# ========================= #}
-    {# === CONTENU VIDÉO ======= #}
-    {# ========================= #}
+    {# === CONTENU VIDÉO === #}
+    
 
     <section>
         <div class="hero-visual">
@@ -58,52 +55,64 @@
 
     <hr>
 
-    {# ========================= #}
-    {# === VOTES =============== #}
-    {# ========================= #}
+    {# === VOTES === #}
+    
 
-    <section>
-        <h2>Votes</h2>
+   <section>
+    <h2>Votes</h2>
 
-        {% if app.user %}
+    {% if app.user %}
 
-            <div class="vote-actions">
+        <div class="vote-actions">
 
-                <form method="post"
-                      action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}">
-                    <button type="submit">
-                        👍 Like ({{ video.videoVotes|filter(v => v.value == 1)|length }})
-                    </button>
-                </form>
+            <form method="post"
+                  action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}">
+                <button type="submit" class="vote-btn">
+                    👍 <span class="vote-count">
+                        {{ video.videoVotes|filter(v => v.value == 1)|length }}
+                    </span>
+                </button>
+            </form>
 
-                <form method="post"
-                      action="{{ path('app_video_vote', { id: video.id, value: -1 }) }}">
-                    <button type="submit">
-                        👎 Dislike ({{ video.videoVotes|filter(v => v.value == -1)|length }})
-                    </button>
-                </form>
+            <form method="post"
+                  action="{{ path('app_video_vote', { id: video.id, value: -1 }) }}">
+                <button type="submit" class="vote-btn">
+                    👎 <span class="vote-count">
+                        {{ video.videoVotes|filter(v => v.value == -1)|length }}
+                    </span>
+                </button>
+            </form>
 
-            </div>
+        </div>
 
-        {% else %}
-            <p><em>Connectez-vous pour voter.</em></p>
-        {% endif %}
-    </section>
+    {% else %}
+        <p><em>Connectez-vous pour voter.</em></p>
+    {% endif %}
+</section>
 
-    <hr>
+<hr>
 
-    {# ========================= #}
-    {# === COMMENTAIRES ======== #}
-    {# ========================= #}
+    {# ==== COMMENTAIRES === #}
 
     <section>
         <h2>Commentaires</h2>
+
+    {# ===== FORMULAIRE COMMENTAIRE ===== #}
+        
+        {% if app.user %}
+            {{ form_start(commentForm) }}        
+                {{ form_row(commentForm.content) }}        
+                <button type="submit">Envoyer</button>        
+            {{ form_end(commentForm) }}
+        {% else %}
+            <p><em>Connectez-vous pour commenter.</em></p>
+        {% endif %}
 
         {% if video.comments is empty %}
             <p>Aucun commentaire pour le moment.</p>
         {% else %}
             <ul>
-                {% for comment in video.comments %}
+                {% for comment in video.comments|sort((a, b) => b.createdAt <=> a.createdAt) %}
                     <li>
                         <strong>{{ comment.user.email }}</strong>
                         <small>
@@ -132,9 +141,8 @@
 
     <hr>
 
-    {# ========================= #}
-    {# === ACTIONS VIDÉO ======= #}
-    {# ========================= #}
+    {# === ACTIONS VIDÉO === #}
+    
 
     {% if is_granted('ROLE_SUPER_ADMIN')
         or (is_granted('ROLE_ADMIN') and app.user == video.user) %}

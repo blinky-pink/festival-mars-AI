@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+
     #[Route('/video')]
     final class VideoController extends AbstractController
     {
@@ -27,6 +28,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 
     //--- ADMIN minimum requis ---
+    
     #[IsGranted('ROLE_ADMIN')]
     #[Route('/new', name: 'app_video_new', methods: ['GET', 'POST'])]
     public function new(
@@ -41,6 +43,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
         if ($form->isSubmitted() && $form->isValid()) {
 
             //--- On lie la vidéo au user connecté ---
+            
             $video->setUser($this->getUser());
 
             $entityManager->persist($video);
@@ -56,15 +59,19 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
     }
 
     //--- Accessible à tous ---
-    #[Route('/{id}', name: 'app_video_show', methods: ['GET', 'POST'])]
+    
+    #[Route('/{id}', name: 'app_video_show', methods: ['GET','POST'])]
     public function show(
         Video $video,
         Request $request,
         EntityManagerInterface $entityManager
-): Response
+    ): Response
 {
+   
     $comment = new Comment();
 
+    dump($comment);
+    
     $form = $this->createForm(CommentType::class, $comment);
     $form->handleRequest($request);
 
@@ -82,7 +89,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
     return $this->render('video/show.html.twig', [
         'video' => $video,
-        'commentForm' => $form->createView(),
+        'commentForm' => $form->createView()
     ]);
 }
 

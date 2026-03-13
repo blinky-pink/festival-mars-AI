@@ -122,6 +122,7 @@ class Video
         $this->adult = $adult;
         return $this;
     }
+    
 
     // ---------------- DATES ----------------
 
