@@ -5,25 +5,53 @@ html, body{
 }
 
 body{
-    margin:0;
-    font-family:Arial, Helvetica, sans-serif;
-
-   background:linear-gradient(
-    180deg,
-    #0d0d0d 0%,
-    #121212 40%,
-    #1a1a1a 100%
-    );
-
-    background-attachment:fixed;
-
-    color:#eee;
-
     display:flex;
     flex-direction:column;
+    margin:0;
+
+    font-family:Arial, Helvetica, sans-serif;
+    color:#eee;
 
     overflow-x:hidden;
     overflow-y:auto;
+}
+
+/*  === HOME === */
+body.home-page{
+    background-image: url('/images/ecran-fille-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+/* VIDEOS */
+body.video-page{
+    background-image:url('/images/video-index-bg.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment: fixed;
+}
+
+/* LOGIN */
+body.login-page{
+    background-image:url('/images/ecran-fille-bg.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+/* REGISTER */
+body.register-page{
+    background-image:url('/images/register-bg.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+main{
+    flex:1;
 }
 
                                                 /* === BASE === */
@@ -187,6 +215,16 @@ a:hover{
 
                                                 /* === VIDEOS === */
 
+/* PAGE VIDEO DETAIL (film + commentaires) */
+body.video-show-page{
+    background-image:url('/images/video-show-bg.jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment: fixed;
+}
+
+
 .video-card{
     background:#1f1f1f;
     border-radius:16px;
@@ -196,7 +234,35 @@ a:hover{
     display:flex;
     flex-direction:column;
     transition:transform .25s ease;  /* === sert a rendre l'animation hover fluide ===*/
+    color:#eee;
 }
+
+/* === PAGE VIDEO INDEX === */
+
+.video-index-container{
+    max-width:1200px;
+    margin:60px 0 60px 80px;
+    padding:20px;
+}
+
+.video-index-title{
+    text-align:center;
+    margin:20px;
+    color:#fff;
+    font-size:32px;
+    font-weight:700;
+    text-shadow:0 2px 10px rgba(0,0,0,0.9); /* ← clé */
+}
+
+.video-index-table{
+    background:rgba(0,0,0,0.75);
+    padding:30px;
+    border-radius:12px;
+
+    width:100%;
+    overflow-x: auto;
+}
+
 
 .video-description{
     flex-grow:1;
@@ -239,6 +305,16 @@ a:hover{
 
 .video-card:hover .video-thumb{
     transform:scale(1.05);
+}
+
+.table td{
+    vertical-align: top;        /* ← aligne en haut */
+    line-height: 1.5;           /* ← espace entre lignes */
+    word-break: break-word;     /* ← coupe les longs textes */
+}
+
+.table tb:nth-child(3){
+    max-width:300px;
 }
 
                                                 /* === ROLE SECTIONS (USER / ADMIN / PARTICIPANT) === */
@@ -333,21 +409,7 @@ a:hover{
                                                 /* === REGISTER PAGE === */
 
 .site-content{
-    flex:1;
-    width:100%;
-}
-
-.register-page{
-    height:calc(100vh - 64px - 80px);
-    width: 100%;
-    background-image: url('/images/register-bg.jpg');
-    background-repeat: no-repeat;
-    background-position: right center;
-    background-size: cover;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+   background:transparent;
 }
 
 .register-wrapper{
@@ -361,6 +423,16 @@ a:hover{
 .register-left,
 .register-right{
     flex:1;
+}
+
+.register-layout{
+    height:calc(100vh - 64px - 80px);
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
 }
 
                                                 /* === TITRE === */
@@ -445,14 +517,14 @@ a:hover{
     align-items:center;
 }
 
-                                                /* === actions formulaire edit === */
+                                                /* === Actions formulaire edit === */
 
 .edit-video-actions{
     display:flex;
     gap: 12px;
     justify-content:space-between;
     align-items:center;
-    margin: top 25px;
+    margin-top:25px;
 }
 
 .edit-video-form button{
