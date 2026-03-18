@@ -1,68 +1,75 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Video index{% endblock %}
+{% block body_class %}video-page{% endblock %}
 
 {% block body %}
-<h1>Video index</h1>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>Title</th>
-            <th>Description</th>
-            <th>VideoPath</th>
-            <th>IllustrationPath</th>
-            <th>Adult</th>
-            <th>CreatedAt</th>
-            <th>UpdatedAt</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
+<div class="video-index-container">
 
-    <tbody>
-    {% for video in videos %}
-        <tr>
-            <td>{{ video.id }}</td>
-            <td>{{ video.title }}</td>
-            <td>{{ video.description }}</td>
-            <td>{{ video.videoPath }}</td>
-            <td>{{ video.illustrationPath }}</td>
-            <td>{{ video.adult ? 'Yes' : 'No' }}</td>
-            <td>{{ video.createdAt ? video.createdAt|date('Y-m-d H:i:s') : '' }}</td>
-            <td>{{ video.updatedAt ? video.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+    <h1 class="video-index-title">Video index</h1>
 
-            <td>
-                {# Visible par tout le monde #}
-                <a href="{{ path('app_video_show', {'id': video.id}) }}">show</a>
+    <div class="video-index-table">
 
-                {# EDIT : ADMIN propriétaire OU SUPER_ADMIN #}
-                {% if is_granted('ROLE_SUPER_ADMIN')
-                    or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
-                    | <a href="{{ path('app_video_edit', {'id': video.id}) }}">edit</a>
-                {% endif %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>VideoPath</th>
+                    <th>IllustrationPath</th>
+                    <th>Adult</th>
+                    <th>CreatedAt</th>
+                    <th>UpdatedAt</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-                {# DELETE : ADMIN propriétaire OU SUPER_ADMIN #}
-                {% if is_granted('ROLE_SUPER_ADMIN')
-                    or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
-                    | <form method="post"
-                            action="{{ path('app_video_delete', {'id': video.id}) }}"
-                            style="display:inline"
-                            onsubmit="return confirm('Supprimer cette vidéo ?');">
-                        <input type="hidden" name="_token"
-                                value="{{ csrf_token('delete' ~ video.id) }}">
-                        <button type="submit">delete</button>
-                    </form>
-                {% endif %}
-            </td>
-        </tr>
-    {% else %}
-        <tr>
-            <td colspan="9">no records found</td>
-        </tr>
-    {% endfor %}
-    </tbody>
-</table>
+            <tbody>
+            {% for video in videos %}
+                <tr>
+                    <td>{{ video.id }}</td>
+                    <td>{{ video.title }}</td>
+                    <td>{{ video.description }}</td>
+                    <td>{{ video.videoPath }}</td>
+                    <td>{{ video.illustrationPath }}</td>
+                    <td>{{ video.adult ? 'Yes' : 'No' }}</td>
+                    <td>{{ video.createdAt ? video.createdAt|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>{{ video.updatedAt ? video.updatedAt|date('Y-m-d H:i:s') : '' }}</td>
+
+                    <td>
+                        <a href="{{ path('app_video_show', {'id': video.id}) }}">show</a>
+
+                        {% if is_granted('ROLE_SUPER_ADMIN')
+                            or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
+                            | <a href="{{ path('app_video_edit', {'id': video.id}) }}">edit</a>
+                        {% endif %}
+
+                        {% if is_granted('ROLE_SUPER_ADMIN')
+                            or (is_granted('ROLE_ADMIN') and app.user == video.user) %}
+                            | <form method="post"
+                                    action="{{ path('app_video_delete', {'id': video.id}) }}"
+                                    style="display:inline"
+                                    onsubmit="return confirm('Supprimer cette vidéo ?');">
+                                <input type="hidden" name="_token"
+                                        value="{{ csrf_token('delete' ~ video.id) }}">
+                                <button type="submit">delete</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="9">no records found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>   
+
 
 {# Bouton création réservé aux ADMIN et + #}
 {% if is_granted('ROLE_ADMIN') %}

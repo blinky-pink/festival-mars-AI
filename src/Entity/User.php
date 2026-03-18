@@ -13,8 +13,10 @@ use Symfony\Component\Security\Core\User\UserInterface;
 //--- Identité de la class. ---
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
+
 //--- evite deux utilisateurs d'avoir le même email. ---
-#[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
+#[UniqueEntity(fields: ['email'], message: 'Il existe déjà un compte avec cet email vérifier votre mots de passe.')]
+
 //--- cette class peut etre utilisée par le système de sécurité Symfony ---
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 
