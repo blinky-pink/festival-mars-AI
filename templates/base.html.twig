@@ -7,10 +7,12 @@
         {% block title %}Festival Mars A.I. 2026{% endblock %}
     </title>
 
+                                                {#=== responsive ===#}
+    {# === cette balise permet d'adapter l'affichage du site aux differentes tailles d'écran notament sur mobile ===#}
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     
-    {#==== CSS GLOBAL ==#}
+                                                {#==== CSS GLOBAL ==#}
 
     <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
 
@@ -21,7 +23,7 @@
 <body class="{% block body_class %}{% endblock %}">
 
     
-    {# === HEADER / NAV ==== #}
+                                                {# === HEADER / NAV ==== #}
    
 
     <header class="site-header">

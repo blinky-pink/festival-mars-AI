@@ -1,9 +1,10 @@
                                                 /* === LAYOUT GLOBAL === */
-
+/* ===definir la hauteur totale à 100% de la page ===*/
 html, body{
     height:100%;
 }
 
+/* === structure principale ===*/
 body{
     display:flex;
     flex-direction:column;
@@ -16,7 +17,9 @@ body{
     overflow-y:auto;
 }
 
-/*  === HOME === */
+                                                /*  === HOME === */
+
+/* === image de fond page d'accueil ===*/                                                
 body.home-page{
     background-image: url('/images/ecran-fille-bg.jpg');
     background-size: cover;
@@ -25,7 +28,9 @@ body.home-page{
     background-repeat: no-repeat;
 }
 
-/* VIDEOS */
+                                                /* VIDEOS */
+
+/* === image de fond page liste videos ===*/                                                
 body.video-page{
     background-image:url('/images/video-index-bg.jpg');
     background-size:cover;
@@ -34,7 +39,9 @@ body.video-page{
     background-attachment: fixed;
 }
 
-/* LOGIN */
+                                                /* LOGIN */
+
+/* === image de fond page login ===*/                                                
 body.login-page{
     background-image:url('/images/ecran-fille-bg.jpg');
     background-size:cover;
@@ -42,7 +49,9 @@ body.login-page{
     background-repeat:no-repeat;
 }
 
-/* REGISTER */
+                                                /* REGISTER */  
+
+/* === image de fond page inscription ===*/                                               
 body.register-page{
     background-image:url('/images/register-bg.jpg');
     background-size:cover;
@@ -50,17 +59,20 @@ body.register-page{
     background-repeat:no-repeat;
 }
 
+/* === prend tout l'espace disponible (grace à Flex:1) ===*/
 main{
     flex:1;
 }
 
                                                 /* === BASE === */
 
+/* === supprime style par defaut des liens ===*/
 a{
     color:inherit;
     text-decoration:none;
 }
 
+/* === ajoute underline au hover donc souligné au hover ===*/
 a:hover{
     text-decoration:underline;
 }
@@ -68,6 +80,7 @@ a:hover{
 
                                                 /* === CONTAINER === */
 
+/* === centre le contenu + limite largeur (1100px) ===*/
 .container{
     max-width:1100px;
     margin:0 auto;
@@ -77,11 +90,13 @@ a:hover{
 
                                                 /* === HEADER === */
 
+/* === barre du haut (fond noir + bordure) ===*/                                                
 .site-header{
     background:#000;
     border-bottom:1px solid #222;
 }
 
+/* === aligne logo + menu + user ===*/
 .header-inner{
     display:flex;
     align-items:center;
@@ -89,12 +104,14 @@ a:hover{
     height:64px;
 }
 
+/* === style du logo ===*/
 .site-logo a{
     font-size:20px;
     font-weight:bold;
     color:#fff;
 }
 
+/* === menu horzon ===*/
 .site-nav ul{
     list-style:none;
     display:flex;
@@ -103,6 +120,7 @@ a:hover{
     padding:0;
 }
 
+/* === style des liens menu ===*/
 .site-nav a{
     color:#ccc;
 }
@@ -111,12 +129,14 @@ a:hover{
     color:#fff;
 }
 
+/* === zone login/user === */
 .user-actions{
     display:flex;
     align-items:center;
     gap:16px;
 }
 
+/* === email affiché ===*/
 .user-email{
     color:#ccc;
     font-size:14px;
@@ -125,6 +145,7 @@ a:hover{
 
                                                 /* === BOUTONS === */
 
+/* === bouton principal (gradient + effet hover) ===*/
 .btn-primary{
     display:inline-block;
     padding:12px 26px;
@@ -142,6 +163,7 @@ a:hover{
     box-shadow:0 10px 30px rgba(83,10,241,.5);
 }
 
+/* === bouton secondaire (bordure simple) ===*/
 .btn-secondary{
     padding:8px 16px;
     border:1px solid #444;
@@ -157,17 +179,20 @@ a:hover{
 
                                                 /* === HERO HOME === */
 
+/* === bloc principal d'intro ===*/
 .hero{
     padding:60px 0 120px;
     text-align:center;
 }
 
+/* === gros titre ===*/
 .hero-title{
     font-size:78px;
     font-weight:900;
     margin-bottom:30px;
 }
 
+/* === effet gradient .ai ===*/
 .hero-title .ai{
     background:linear-gradient(90deg,#530af1,#c77dff);
     background-clip:text;
@@ -175,6 +200,7 @@ a:hover{
     color:transparent;
 }
 
+/* === texte descriptif ===*/
 .hero p{
     max-width:700px;
     margin:0 auto 40px;
@@ -183,6 +209,7 @@ a:hover{
     color:#ccc;
 }
 
+/* === sous texte ===*/
 .subtitle{
     max-width:700px;
     margin:0 auto 40px;
@@ -191,12 +218,14 @@ a:hover{
     color:#ccc;
 }
 
+/* === variante plus petite ===*/
 .landing-subtitle{
     font-size:18px;
     color:#ccc;
     margin-bottom:40px;
 }
 
+/* === bouton special (style Netflix) ===*/
 .enter-festival{
     display:inline-block;
     font-size:18px;
@@ -215,7 +244,7 @@ a:hover{
 
                                                 /* === VIDEOS === */
 
-/* PAGE VIDEO DETAIL (film + commentaires) */
+/* === background PAGE VIDEO DETAIL (film + commentaires) ===*/
 body.video-show-page{
     background-image:url('/images/video-show-bg.jpg');
     background-size:cover;
@@ -224,7 +253,7 @@ body.video-show-page{
     background-attachment: fixed;
 }
 
-
+/* === bloc video (fond + ombre +hover) ===*/
 .video-card{
     background:#1f1f1f;
     border-radius:16px;
@@ -237,14 +266,16 @@ body.video-show-page{
     color:#eee;
 }
 
-/* === PAGE VIDEO INDEX === */
+                                                /* === PAGE VIDEO INDEX === */
 
+/* === conteneur principal ===*/                                                
 .video-index-container{
     max-width:1200px;
     margin:60px 0 60px 80px;
     padding:20px;
 }
 
+/* === titre stylé (ombre) ===*/
 .video-index-title{
     text-align:center;
     margin:20px;
@@ -254,6 +285,7 @@ body.video-show-page{
     text-shadow:0 2px 10px rgba(0,0,0,0.9); /* ← clé */
 }
 
+/* === table avec fond sombre ===*/
 .video-index-table{
     background:rgba(0,0,0,0.75);
     padding:30px;
@@ -263,15 +295,17 @@ body.video-show-page{
     overflow-x: auto;
 }
 
-
+/* === texte video ===*/
 .video-description{
     flex-grow:1;
 }
 
+/* === zoom image au hover ===*/
 .video-card:hover{
     transform:translateY(-4px);
 }
 
+/* === grid responsive ===*/
 .video-list{
     display:grid;
     grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
@@ -281,11 +315,13 @@ body.video-show-page{
     margin-top:40px;
 }
 
+/* === marges globales section ===*/
 #videos{
     margin-top:80px;
     margin-bottom:120px;
 }
 
+/*=== section centrée (admin / user / etc.) ===*/ 
 .role-section{
     max-width:1100px;
     margin:100px auto;
@@ -293,6 +329,7 @@ body.video-show-page{
     text-align:center;
 }
 
+/*=== image miniature ===*/
 .video-thumb{
     width:100%;
     height:180px;
@@ -303,27 +340,30 @@ body.video-show-page{
     transition:transform .4s ease;
 }
 
+/* === zoom image au hover ===*/
 .video-card:hover .video-thumb{
     transform:scale(1.05);
 }
 
+/* === alignement + lisibilité ===*/
 .table td{
     vertical-align: top;        /* ← aligne en haut */
     line-height: 1.5;           /* ← espace entre lignes */
     word-break: break-word;     /* ← coupe les longs textes */
 }
-
-.table tb:nth-child(3){
+/* ===  ===*/
+.table td:nth-child(3){
     max-width:300px;
 }
 
                                                 /* === ROLE SECTIONS (USER / ADMIN / PARTICIPANT) === */
 
-.role-section{
-    max-width:1100px;
-    margin:100px auto;
-    text-align:center;
-}
+/* === Ancienne version supprimée (doublon sans padding) ===*/                                                
+/*= .role-section{
+      max-width:1100px;
+      margin:100px auto;
+      text-align:center;
+} =*/
 
 .role-section .btn-primary,
 .role-section .btn-secondary{
@@ -332,6 +372,7 @@ body.video-show-page{
 
                                                 /*=== vote boton ===*/
 
+/* === bouton vote (transparent) ===*/                                                
 .vote-btn{
     background:transparent;
     border:none;
@@ -341,6 +382,7 @@ body.video-show-page{
     color:white;      
 }
 
+/* === texte bouton ===*/
 .vote-btn span{
     color:white;
 }
@@ -349,46 +391,54 @@ body.video-show-page{
     background:rgba(250, 249, 249, 0.08);
 }
 
+/* === nombre de votes ===*/
 .vote-count{
     color:white;
      font-weight:500;
 }
 
+/* === éléments cliquable ===*/
 .vote-item{
     cursor:pointer;
 }
 
                                                 /* === VIDEO VOTES === */
 
+/* === zone votes ===*/                                                
 .video-votes{
     margin-top:10px;
     font-size:15px;
     color:white;
 }
 
+/* === espacement ===*/
 .video-votes .vote-item{
     margin-right:12px;
     color:white;
 }
 
+/* === style renforcé (!important) ===*/
 /* === le !important est volontaire ici pour ecraser les styles hérités. === */
 .video-votes .vote-count{
     color:white !important;
     font-weight:600;
 }
 
+/* === infos video (date,auteur...) ===*/
 .video-meta{
     font-size:14px;
     color:#aaa;
     margin-bottom:20px;
 }
 
+/* === supprime underline ===*/
 .video-votes a{
     text-decoration:none;
 }
 
                                                 /* === FOOTER === */
 
+/* === bas de page ===*/
 .site-footer{
     background:#000;
     border-top:1px solid #222;
@@ -400,6 +450,7 @@ body.video-show-page{
 
                                                 /* === FLASH MESSAGES === */
 
+/* === message Symfony (succés / erreur) ===*/                                                
 .flash-messages{
     margin:0;
     padding:0;
@@ -407,11 +458,12 @@ body.video-show-page{
 
 
                                                 /* === REGISTER PAGE === */
-
+/* === transparent ===*/
 .site-content{
    background:transparent;
 }
 
+/* === layout centré ===*/
 .register-wrapper{
     display:flex;
     width:100%;
@@ -420,11 +472,13 @@ body.video-show-page{
     justify-content:center;
 }
 
+/* === colonnes ===*/
 .register-left,
 .register-right{
     flex:1;
 }
 
+/* === centre vertical + horizontal ===*/
 .register-layout{
     height:calc(100vh - 64px - 80px);
     width:100%;
@@ -436,6 +490,8 @@ body.video-show-page{
 }
 
                                                 /* === TITRE === */
+
+/* === titre positionné en absolu ===*/                                                
 .register-title{
     position:absolute;
     top:90px;
@@ -447,6 +503,8 @@ body.video-show-page{
 }
 
                                                 /* === EMAIL === */
+
+/* === champ email positionné ===*/                                                
 .field-email{
     position:absolute;
     top:65%;
@@ -455,6 +513,8 @@ body.video-show-page{
 }
 
                                                 /* === PASSWORD === */
+
+/* === champ password ===*/                                                
 .field-password{
     position:absolute;
     top: 65%;
@@ -463,6 +523,8 @@ body.video-show-page{
 }
 
                                                 /* === SUBMIT === */
+
+/* === bouton submit ===*/                                                
 .field-submit{
     position:absolute;
     bottom: 120px;
@@ -472,6 +534,8 @@ body.video-show-page{
 }
 
                                                 /* === INPUT STYLE === */
+
+/* === style inputs (fond sombre) ===*/                                                
 .field-email input,
 .field-password input{
     width:100%;
@@ -483,7 +547,8 @@ body.video-show-page{
 }
 
                                                 /* === RESPONSIVE === */
-
+                                                
+/* === adapttion mobile ( titre plus petit), (champs plus petit), (repositionnement) ===*/
 @media (max-width:768px){
 
 .hero-title{
@@ -504,6 +569,7 @@ body.video-show-page{
 
                                                 /* === PAGE EDIT VIDEO === */
 
+/* === background + centrage page édition ===*/
 .edit-video-page{
     min-height:calc(100vh - 64px);
 
@@ -519,6 +585,7 @@ body.video-show-page{
 
                                                 /* === Actions formulaire edit === */
 
+/* === bouton (retour / supprimer) ===*/                                                
 .edit-video-actions{
     display:flex;
     gap: 12px;
@@ -527,15 +594,18 @@ body.video-show-page{
     margin-top:25px;
 }
 
+/* === bouton edit formulaire ===*/
 .edit-video-form button{
     display:block;
     margin:20px auto;
 }
 
+/* === lien a gauche ===*/
 .edit-video-actions a{
     margin-right:auto;
 }
 
+/* === form droite ===*/
 .edit-video-actions form{
     margin-left:auto;
 }
@@ -550,6 +620,7 @@ body.video-show-page{
     font-size:14px;
 }
 
+/* === bloc principale (glassmorphism)===*/
 .edit-video-form{
 
     background:rgba(0,0,0,0.75);
@@ -562,22 +633,25 @@ body.video-show-page{
 
 }
 
+/* === titre centré ===*/
 .edit-video-form h1{
     text-align:center;
     margin-bottom:20px;
 }
 
+/* === labels ===*/
 .edit-video-form label{
     margin-top:14px;
 }
 
- /* boutons page edit video */
+ /* === boutons page edit video ===*/
 
 .edit-video-form button{
     margin-top:10px;
     width:auto;
 }
 
+/* === bouton (retour/supprimer) ===*/
 .edit-video-actions{
     display:flex;
     gap:12px;
@@ -593,6 +667,7 @@ body.video-show-page{
 
                                                 /* === champs input === */
 
+/* === style champs ===*/                                                
 .edit-video-form input,
 .edit-video-form textarea,
 .edit-video-form select{
@@ -605,6 +680,8 @@ body.video-show-page{
      transition:transform 0.2s ease;
 }
 
+
+/* === zoom leger+ bordure ===*/
 .edit-video-form input:focus,
 .edit-video-form textarea:focus,
 .edit-video-form select:focus{
@@ -620,6 +697,7 @@ body.video-show-page{
     margin-top:20px;
 }
 
+/* === bouton supprimer (rouge) ===*/
 .btn-danger{
     padding:8px 16px;
     background:#c0392b;

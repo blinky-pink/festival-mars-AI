@@ -52,41 +52,33 @@
                    <div class="video-votes">
 
                     {% if app.user %}
-                {#=== emoji = windows+. ===#}
-                    <form method="post"
-                            action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}"
-                            style="display:inline;">
-                        <button type="submit" class="vote-btn">
-                     {% if app.user %}
-
-                    <form method="post"
-                          action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}"
-                          style="display:inline;">
-                        <button type="submit" class="vote-btn">
-                           👍 <span class="vote-count">
-                               {{ video.videoVotes|filter(v => v.value == 1)|length }}
+                    
+                        <form method="post"
+                              action="{{ path('app_video_vote', { id: video.id, value: 1 }) }}"
+                              style="display:inline;">
+                            <button type="submit" class="vote-btn">
+                                👍 <span class="vote-count">
+                                    {{ video.videoVotes|filter(v => v.value == 1)|length }}
+                                </span>
+                            </button>
+                        </form>
+                    
+                        <form method="post"
+                              action="{{ path('app_video_vote', { id: video.id, value: -1 }) }}"
+                              style="display:inline;">
+                            <button type="submit" class="vote-btn">
+                                👎 <span class="vote-count">
+                                    {{ video.videoVotes|filter(v => v.value == -1)|length }}
+                                </span>
+                            </button>
+                        </form>
+                    
+                        <a href="{{ path('app_video_show', { id: video.id }) }}" class="vote-item">
+                            💬 <span class="vote-count">
+                                {{ video.comments|length }}
                             </span>
-                        </button>
-                    </form>
-
-                    <form method="post"
-                          action="{{ path('app_video_vote', { id: video.id, value: -1 }) }}"
-                          style="display:inline;">
-                        <button type="submit" class="vote-btn">
-                            👎 <span class="vote-count">
-                                {{ video.videoVotes|filter(v => v.value == -1)|length }}
-                            </span>
-                        </button>
-                    </form>
-
-                    <a href="{{ path('app_video_show', { id: video.id }) }}" class="vote-item">
-                        💬 <span class="vote-count">
-                            {{ video.comments|length }}
-                        </span>
-                    </a>
-
-                    {% endif %}
-
+                        </a>
+                    
                     {% else %}
 
                     <div class="video-votes">
